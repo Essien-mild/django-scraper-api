@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  web:
+    build:
+      context: .
+    command: gunicorn price_agg.wsgi:application --bind 0.0.0.0:8000 --workers 3
+    volumes:
+      - ./:/app:rw  
+      - static_volume:/app/staticfiles  
+      - db_volume:/app/db           
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_SETTINGS_MODULE=price_agg.settings
+      - PYTHONUNBUFFERED=1
+      
+    restart: unless-stopped
+
+volumes:
+  static_volume:
+  db_volume:

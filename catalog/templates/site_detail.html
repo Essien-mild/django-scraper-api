@@ -1,0 +1,584 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shopcart — Headphones Listing (Placeholder)</title>
+
+  <!-- Remix Icon CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+
+  <style>
+    /* =========================
+       Design variables in :root
+       ========================= */
+    :root{
+      /* Colors */
+      --color-primary: #114d37;     /* deep green */
+      --color-secondary: #f6dacc;   /* warm pastel */
+      --color-accent: #0b8457;      /* accent for buttons */
+      --color-neutral-100: #ffffff;
+      --color-neutral-200: #f5f6f7;
+      --color-neutral-300: #eceff1;
+      --color-neutral-400: #e0e4e6;
+      --color-neutral-500: #bfc7ca;
+      --color-neutral-600: #9aa3a6;
+      --color-text: #17201d;
+      --color-muted: #6b7473;
+      --color-success: #1f9d5a;
+      --color-danger: #d14b4b;
+      --shadow-1: 0 1px 3px rgba(15,20,15,0.06);
+      --shadow-2: 0 6px 18px rgba(15,20,15,0.08);
+      --shadow-3: 0 10px 30px rgba(15,20,15,0.12);
+
+      /* Typography / sizing */
+      --base-font-size: 16px;
+      --fs-1: 2.25rem;  /* hero headline */
+      --fs-2: 1.25rem;  /* section headings */
+      --fs-3: 1rem;     /* body */
+      --fs-4: 0.875rem; /* small */
+      --font-stack: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", sans-serif;
+
+      /* Spacing scale */
+      --space-0: 4px;
+      --space-1: 8px;
+      --space-2: 12px;
+      --space-3: 16px;
+      --space-4: 24px;
+      --space-5: 32px;
+      --space-6: 48px;
+
+      /* Radii */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --pill-radius: 999px;
+
+      /* Grid breakpoints */
+      --bp-mobile: 480px;
+      --bp-tablet: 768px;
+      --bp-desktop: 1024px;
+      --bp-wide: 1400px;
+
+      /* Misc */
+      --container-max: 1200px;
+      --card-aspect: 1 / 1; /* width / height ratio for image block */
+      --chip-shadow: 0 4px 12px rgba(15,20,15,0.04);
+      --focus-ring: 3px;
+      --star-color: #27ae60;
+    }
+
+    /* ----------------------
+       Base / Reset
+       ---------------------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font-stack);
+      font-size:var(--base-font-size);
+      color:var(--color-text);
+      background:linear-gradient(180deg, var(--color-neutral-200), var(--color-neutral-100));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.35;
+    }
+    a{color:inherit;text-decoration:none}
+    
+
+    /* ----------------------
+       Layout container
+       ---------------------- */
+    .container{
+      width:100%;
+      margin:0 auto;
+      padding:0 var(--space-3);
+      max-width:var(--container-max);
+    }
+
+    /* ======================
+       Top announcement bar
+       ====================== */
+    .topbar{
+      background:var(--color-primary);
+      color:var(--color-neutral-100);
+      font-size:var(--fs-4);
+      padding:calc(var(--space-1)) 0;
+    }
+    .topbar .container{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:var(--space-3);
+    }
+    .topbar .phone{font-weight:600}
+    .topbar .promo{margin:auto;text-align:center;flex:1;color:rgba(255,255,255,0.95)}
+
+    /* ======================
+       Sticky header
+       ====================== */
+    header.site-header{
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(4px);
+      background:linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.98));
+      box-shadow:var(--shadow-1);
+      border-bottom:1px solid var(--color-neutral-300);
+    }
+    .site-header__row{
+      display:flex;
+      align-items:center;
+      gap:var(--space-4);
+      padding:var(--space-3) 0;
+    }
+
+    /* Logo & nav */
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:var(--space-2);
+      min-width:220px;
+    }
+    .brand__logo{
+      width:42px;
+      height:42px;
+      border-radius:8px;
+      background:var(--color-neutral-300);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      flex-shrink:0;
+    }
+    /* Place logo placeholder comment / image here */
+    /* Example: <img src="PLACEHOLDER" alt="logo placeholder"> */
+    .brand__title{font-weight:700;color:var(--color-primary);font-size:1.05rem}
+
+    nav.main-nav{
+      display:flex;
+      gap:var(--space-3);
+      align-items:center;
+      font-size:var(--fs-4);
+    }
+    nav.main-nav a{padding:calc(var(--space-1)) calc(var(--space-2));border-radius:var(--radius-sm)}
+    nav.main-nav a:hover{background:var(--color-neutral-200)}
+
+    /* Search form */
+    .search{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .search form{
+      width:100%;
+      max-width:720px;
+      display:flex;
+      gap:var(--space-2);
+      background:var(--color-neutral-100);
+      padding:var(--space-2);
+      border-radius:999px;
+      box-shadow:var(--shadow-1);
+      border:1px solid var(--color-neutral-300);
+    }
+    .search input{
+      border:0;
+      outline:0;
+      font-size:var(--fs-3);
+      background:transparent;
+      padding:var(--space-1);
+      flex:1;
+    }
+    .search button{
+      border:0;
+      background:transparent;
+      cursor:pointer;
+      font-size:1.15rem;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:var(--space-1);
+      color:var(--color-muted);
+    }
+    .actions{display:flex;align-items:center;gap:var(--space-3);min-width:160px;justify-content:flex-end}
+
+    /* Focus styles for keyboard users */
+    :focus-visible{
+      outline: none;
+      box-shadow: 0 0 0 var(--focus-ring) rgba(17,77,55,0.12);
+      border-radius:6px;
+    }
+
+    /* ======================
+       Hero banner
+       ====================== */
+    .hero{
+      margin-top:var(--space-4);
+      border-radius:var(--radius-md);
+      background:linear-gradient(90deg, var(--color-secondary), rgba(246,218,204,0.6));
+      overflow:visible;
+      padding:var(--space-5) var(--space-4);
+      position:relative;
+    }
+    .hero .container{display:flex;align-items:center;gap:var(--space-4);position:relative}
+    .hero__left{flex:1;max-width:720px}
+    .hero__eyebrow{display:inline-block;background:var(--color-neutral-100);padding:var(--space-1) var(--space-2);border-radius:var(--pill-radius);box-shadow:var(--chip-shadow);font-size:var(--fs-4);margin-bottom:var(--space-3)}
+    .hero__title{font-size:var(--fs-1);line-height:1.02;margin:0 0 var(--space-3);color:var(--color-primary);font-weight:800}
+    .hero__sub{color:var(--color-muted);margin-bottom:var(--space-3)}
+    .hero__cta{display:inline-block;background:var(--color-primary);color:var(--color-neutral-100);padding:var(--space-2) var(--space-4);border-radius:999px;font-weight:700;box-shadow:var(--shadow-1);border:0;cursor:pointer}
+    .hero__cta:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
+    .hero__visual{
+      width:340px;
+      flex-shrink:0;
+      position:relative;
+      margin-left:auto;
+      transform:translateY(-6%);
+    }
+    .hero__visual .image-wrap{
+      width:100%;
+      border-radius:var(--radius-lg);
+      background:transparent;
+      padding:0;
+      
+      position:relative;
+      overflow:visible;
+    }
+    /* Image placeholder comment example inside markup: <!-- hero image placeholder --> */
+
+    /* ======================
+       Filter chips + sort row
+       ====================== */
+    .filters{
+      display:flex;
+      align-items:center;
+      gap:var(--space-3);
+      margin:var(--space-4) 0;
+      flex-wrap:nowrap;
+      overflow:auto;
+      padding-bottom:var(--space-2);
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:var(--space-2);
+      padding:var(--space-1) var(--space-3);
+      background:var(--color-neutral-100);
+      border-radius:var(--pill-radius);
+      box-shadow:var(--chip-shadow);
+      white-space:nowrap;
+      font-size:var(--fs-4);
+      cursor:pointer;
+      border:1px solid transparent;
+    }
+    .chip:hover{transform:translateY(-4px);box-shadow:var(--shadow-2)}
+    .filters .spacer{flex:1}
+    .sort-control{display:flex;align-items:center;gap:var(--space-2)}
+
+    /* ======================
+       Products grid
+       ====================== */
+    section.products{
+      margin-bottom:var(--space-6);
+    }
+    .products__heading{font-size:var(--fs-2);margin:var(--space-3) 0}
+
+    .product-grid{
+      display:grid;
+      gap:var(--space-4);
+      grid-template-columns:repeat(1,1fr);
+    }
+
+    /* Responsive grid columns */
+    @media(min-width:520px){
+      .product-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(min-width:880px){
+      .product-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(min-width:1200px){
+      .product-grid{grid-template-columns:repeat(4,1fr)}
+    }
+
+    .card{
+      background:var(--color-neutral-100);
+      border-radius:var(--radius-md);
+      padding:var(--space-3);
+      box-shadow:var(--shadow-1);
+      transition:transform .22s ease, box-shadow .22s ease;
+      display:flex;
+      flex-direction:column;
+      gap:var(--space-3);
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
+
+    .card__media{
+      background:var(--color-neutral-300);
+      border-radius:var(--radius-sm);
+      padding:var(--space-4);
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      aspect-ratio:1/1;
+      overflow:hidden;
+      transition:transform .18s ease, filter .18s ease;
+    }
+    .card__media img{width:80%;height:auto;transition:transform .18s ease}
+    .card:hover .card__media img{transform:scale(1.04);filter:brightness(1.03)}
+
+    /* favorite heart */
+    .card__fav{
+      position:absolute;
+      top:var(--space-2);
+      right:var(--space-2);
+      background:var(--color-neutral-100);
+      border-radius:50%;
+      padding:var(--space-1);
+      box-shadow:var(--shadow-1);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+    .card__badge{
+      position:absolute;
+      left:var(--space-2);
+      top:var(--space-2);
+      background:var(--color-accent);
+      color:var(--color-neutral-100);
+      padding:calc(var(--space-0)) var(--space-2);
+      border-radius:var(--pill-radius);
+      font-size:var(--fs-4);
+      box-shadow:var(--shadow-1);
+    }
+
+    .card__body{display:flex;flex-direction:column;gap:var(--space-2)}
+    .card__title{font-weight:700;font-size:var(--fs-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .card__desc{color:var(--color-muted);font-size:var(--fs-4)}
+    .rating{display:flex;align-items:center;gap:var(--space-2);font-size:var(--fs-4);color:var(--color-muted)}
+    .rating i{color:var(--star-color);font-size:0.9rem}
+
+    .price-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
+    .price{font-weight:800;font-size:1.05rem}
+    .cents{font-size:0.75rem;vertical-align:super;opacity:0.9}
+
+    .card__actions{display:flex;gap:var(--space-2);margin-top:auto}
+    .btn{
+      padding:calc(var(--space-1)) var(--space-3);
+      border-radius:999px;
+      border:1px solid transparent;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .btn--primary{background:var(--color-primary);color:var(--color-neutral-100);box-shadow:var(--shadow-1)}
+    .btn--ghost{background:transparent;color:var(--color-text);border:1px solid var(--color-neutral-400)}
+
+    .btn:hover{transform:translateY(-2px)}
+    .btn:active{transform:translateY(0)}
+
+    /* Pagination / load more */
+    .pagination{display:flex;justify-content:center;padding:var(--space-4)}
+    .load-more{background:var(--color-primary);color:var(--color-neutral-100);padding:var(--space-3) var(--space-6);border-radius:999px;border:0;cursor:pointer;font-weight:800}
+
+    /* Sticky cart summary */
+    .cart-summary{
+      position:fixed;
+      right:var(--space-4);
+      bottom:var(--space-4);
+      background:var(--color-neutral-100);
+      padding:var(--space-2) var(--space-3);
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow-3);
+      display:flex;
+      align-items:center;
+      gap:var(--space-2);
+    }
+
+    /* Footer */
+    footer.site-footer{
+      background:transparent;
+      padding:var(--space-5) 0;
+      border-top:1px solid var(--color-neutral-300);
+      color:var(--color-muted);
+    }
+    .footer-links{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-bottom:var(--space-3)}
+    .footer-links a{color:var(--color-muted)}
+
+    /* Utility: horizontal scroll hide scrollbar softly */
+    .filters{ -webkit-overflow-scrolling:touch}
+    .filters::-webkit-scrollbar{height:8px}
+    .filters::-webkit-scrollbar-thumb{background:var(--color-neutral-300);border-radius:999px}
+  </style>
+</head>
+<body>
+
+  <!-- Top announcement -->
+  <div class="topbar">
+    <div class="container">
+      <div class="phone">📞 +001234567890</div>
+      <div class="promo">Get 50% Off on Selected Items — Shop Now</div>
+      <div style="width:120px"></div>
+    </div>
+  </div>
+
+  <!-- Sticky header with logo, nav, search and actions -->
+  <header class="site-header" role="banner">
+    <div class="container site-header__row">
+      <div class="brand">
+        <div class="brand__logo">
+          <!-- logo placeholder: replace src with a real image when needed -->
+          <!-- <img src="PLACEHOLDER" alt="logo placeholder"> -->
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#e8f3ec"></rect>
+            <path d="M6 12h12" stroke="#114d37" stroke-width="1.6" stroke-linecap="round"></path>
+            <path d="M8 8v8" stroke="#114d37" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="brand__title">Shopcart</div>
+      </div>
+
+      <nav class="main-nav" role="navigation">
+        <a href="#">Categories ▾</a>
+        <a href="#">Deals</a>
+        <a href="#">What's New</a>
+        <a href="#">Delivery</a>
+      </nav>
+
+      <div class="search" >
+        <form action="#" method="get" role="search">
+          <input type="search" name="q" placeholder="Search Product">
+          <button type="submit" title="Search">
+            <i class="ri-search-line" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="actions">
+        <a href="#" title="Account"><i class="ri-user-line" style="font-size:1.25rem"></i></a>
+        <a href="#" title="Cart"><i class="ri-shopping-cart-line" style="font-size:1.25rem"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Hero -->
+      <section class="hero" aria-hidden="false">
+        <div class="container" style="align-items:center">
+          <div class="hero__left">
+            <div class="hero__eyebrow">Limited Offer</div>
+            <h1 class="hero__title">Grab Up to 50% Off On Selected Books</h1>
+            <p class="hero__sub">Save big on top-rated headphones — curated picks for every kind of listener.</p>
+            <button class="hero__cta">Buy Now</button>
+          </div>
+
+          <div class="hero__visual" aria-hidden="true">
+            <div class="image-wrap">
+              <!-- hero image placeholder -->
+              <!-- use a placeholder image here: <img src="PLACEHOLDER" alt="hero placeholder"> -->
+              <img src="{% static 'img/book.png' %}" alt="Logo" width="200px" height="200px">
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters row -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-top:var(--space-3)">
+        <div class="filters" role="list">
+          <div class="chip">Headphone Type <i class="ri-arrow-down-s-line" style="font-size:0.9rem"></i></div>
+          <div class="chip">Price <i class="ri-arrow-down-s-line" style="font-size:0.9rem"></i></div>
+          <div class="chip">Review <i class="ri-arrow-down-s-line" style="font-size:0.9rem"></i></div>
+          <div class="chip">Color <i class="ri-arrow-down-s-line" style="font-size:0.9rem"></i></div>
+          <div class="chip">Material <i class="ri-arrow-down-s-line" style="font-size:0.9rem"></i></div>
+          <div class="chip">Offer <i class="ri-arrow-down-s-line" style="font-size:0.9rem"></i></div>
+          <div class="chip">All Filters <i class="ri-filter-line" style="font-size:0.9rem"></i></div>
+        </div>
+
+        <div class="sort-control">
+          <div class="chip">Sort by <i class="ri-arrow-down-s-line"></i></div>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <section class="products" aria-labelledby="products-heading">
+        <h2 id="products-heading" class="products__heading">Books For You!</h2>
+
+        <div class="product-grid">
+          {% for p in products %}
+          <!-- Product card (repeat) -->
+          <article class="card">
+            <div class="card__media">
+              <div class="card__badge">Sale</div>
+              <div class="card__fav"><i class="ri-heart-line"></i></div>
+              <!-- product image placeholder -->
+              <!-- <img src="PLACEHOLDER" alt="product placeholder"> -->
+                {% if p.image_url %}
+                <img src="{{ p.image_url }}" alt="{{ p.title }}" loading="lazy">
+             {% endif %}
+      
+            </div>
+            <div class="card__body">
+              <div class="card__title">{{ p.title }}</div>
+              <div class="card__desc">Scraped: {{ p.scraped_at|date:"Y-m-d H:i" }}</div>
+              <div class="rating">
+                <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-half-line"></i>
+                <span style="color:var(--color-muted);font-size:0.9rem">(121)</span>
+              </div>
+              <div class="price-row">
+                <div class="price">{{ p.price }}<span class="cents"></span></div>
+                <div>
+                  <button class="btn btn--ghost">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+          </article>
+
+
+          {% empty %}
+            <p>No products found for this site yet. Run the scraper (manage.py scrape_products) to fetch data.</p>
+          {% endfor %}
+        </div>
+
+        <!-- Pagination / Load more -->
+        <div class="pagination">
+          <button class="load-more">Load more</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Help</a>
+        <a href="#">Returns</a>
+        <a href="#">Terms</a>
+      </div>
+      <div style="color:var(--color-muted)">© <strong>Shopcart</strong> — All placeholder content. Images are placeholders.</div>
+    </div>
+  </footer>
+
+ 
+  <script>
+    (function(){
+      // Example: simple click to highlight a chip (visual only)
+      document.querySelectorAll('.chip').forEach(c => {
+        c.addEventListener('click', () => {
+          document.querySelectorAll('.chip').forEach(x => x.style.borderColor = 'transparent');
+          c.style.borderColor = 'rgba(17,77,55,0.12)';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Sources</h2>
+<ul class="sites">
+  {% for site in sites %}
+    <li>
+      <a href="{% url 'site_detail' site.id %}">{{ site.name }}</a>
+      <div class="muted">{{ site.base_url }}</div>
+    </li>
+  {% empty %}
+    <li>No sites configured yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
